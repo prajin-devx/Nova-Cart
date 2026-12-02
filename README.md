@@ -1,10 +1,23 @@
 # NovaCart
 
-A full-stack e-commerce storefront built with **Express**, **SQLite**, and **vanilla HTML/CSS/JavaScript**. NovaCart delivers a complete shopping flow — from product discovery to checkout, order processing, and account management — with a lightweight Node.js backend and a responsive storefront UI.
+> A full-stack e-commerce storefront built with **Express**, **SQLite**, and **vanilla HTML/CSS/JavaScript**.
 
-**Live Demo:** [novacart-lyart.vercel.app](https://novacart-lyart.vercel.app)  
-**Backend API:** [novacart-prajin.up.railway.app](https://novacart-prajin.up.railway.app)  
-**Repository:** [prajin-devx/Nova-Cart](https://github.com/prajin-devx/Nova-Cart)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://novacart-lyart.vercel.app)
+[![Backend](https://img.shields.io/badge/Backend-Railway-0B0D0E?logo=railway&logoColor=white)](https://novacart-prajin.up.railway.app)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.5-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-Built--in-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](./LICENSE)
+
+NovaCart delivers a complete shopping experience — from product discovery to checkout, order processing, and account management — with a lightweight Node.js backend and a responsive storefront UI.
+
+**Live Demo:** [novacart-lyart.vercel.app](https://novacart-lyart.vercel.app) · **Backend API:** [novacart-prajin.up.railway.app](https://novacart-prajin.up.railway.app) · **Repo:** [prajin-devx/Nova-Cart](https://github.com/prajin-devx/Nova-Cart)
+
+## Screenshots
+
+| Storefront | Catalog & Discovery |
+|---|---|
+| ![NovaCart Home](docs/screenshots/home.jpg) | ![NovaCart Catalog](docs/screenshots/catalog.jpg) |
 
 ## Highlights
 
@@ -73,6 +86,8 @@ PORT=3000
 SESSION_SECRET=replace-with-a-long-random-secret
 ```
 
+> See [`.env.example`](./.env.example) for reference.
+
 ### Run Locally
 
 ```bash
@@ -110,12 +125,15 @@ The app runs at `http://localhost:3000` by default.
 │   ├── register.html
 │   ├── orders.html
 │   └── order.html
+├── docs/
+│   └── screenshots/      # README screenshots
 ├── scripts/              # Catalog/data build scripts
 ├── data/                 # SQLite database/data files
 ├── db.js                 # Database schema, seed, and data access helpers
 ├── seed-data.js          # Product seed catalog
 ├── server.js             # Express app, API routes, auth, cart, checkout
 ├── vercel.json           # Vercel rewrite/proxy config
+├── .env.example
 └── package.json
 ```
 
@@ -129,6 +147,9 @@ The app runs at `http://localhost:3000` by default.
 
 **Shanmuga Prajin R**  
 Internship Project — Task 1 (NovaCart)
+
+- GitHub: [@prajin-devx](https://github.com/prajin-devx)
+- Project: [NovaCart](https://github.com/prajin-devx/Nova-Cart)
 
 ## License
 
