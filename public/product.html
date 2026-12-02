@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View product details on NovaCart.">
+    <title>Product — NovaCart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/product.js" defer></script>
+  </head>
+  <body data-page="product">
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <div class="container">
+        <nav class="page-breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+          <a href="index.html#shop">All finds</a>
+          <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+          <a id="breadcrumb-category" href="index.html#shop">Department</a>
+          <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+          <span id="breadcrumb-product">Product</span>
+        </nav>
+
+        <div id="product-detail">
+          <div class="page-loading"><div class="spinner" aria-hidden="true"></div>Loading product&hellip;</div>
+        </div>
+
+        <section class="related-section hidden" id="related-section">
+          <span class="section-eyebrow">More to explore</span>
+          <h2>You might also like</h2>
+          <div class="product-grid" id="related-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

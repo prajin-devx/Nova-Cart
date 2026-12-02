@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to your NovaCart account.">
+    <title>Sign in — NovaCart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/auth.js" defer></script>
+  </head>
+  <body data-page="login">
+    <div id="site-header"></div>
+
+    <main class="auth-page">
+      <div class="container">
+        <div class="auth-shell">
+          <aside class="auth-aside">
+            <div class="auth-aside-copy">
+              <a class="brand brand-light" href="index.html">
+                <span class="brand-mark" aria-hidden="true">N</span>
+                <span class="brand-name">NovaCart</span>
+              </a>
+
+              <span class="eyebrow eyebrow-light">Member access</span>
+              <h2>Considered goods, kept in one place.</h2>
+              <p>
+                Sign in to pick up where you left off, check out in seconds, and follow every
+                order from checkout to doorstep.
+              </p>
+
+              <ul class="auth-benefits">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  Saved details for a faster checkout
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  Full order history and status
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  A cart that stays with you
+                </li>
+              </ul>
+            </div>
+
+            <div class="auth-art" aria-hidden="true">
+              <div class="auth-art-card auth-art-a">
+                <img src="images/products/apple-macbook-pro-14-inch-space-grey-1.webp" alt="">
+              </div>
+              <div class="auth-art-card auth-art-b">
+                <img src="images/products/chanel-coco-noir-eau-de-1.webp" alt="">
+              </div>
+              <div class="auth-art-card auth-art-c">
+                <img src="images/products/puma-future-rider-trainers-1.webp" alt="">
+              </div>
+              <span class="auth-art-sticker">30-day<br>returns</span>
+            </div>
+          </aside>
+
+          <div class="auth-card">
+            <span class="auth-kicker">Good to see you</span>
+            <h1>Welcome back</h1>
+            <p>Sign in to check out faster and keep track of every order.</p>
+
+            <div class="form-error" id="auth-error" role="alert"></div>
+
+            <form id="login-form" class="auth-form">
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required autofocus>
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password"
+                  required minlength="6">
+              </div>
+              <button class="btn btn-primary btn-block" type="submit" id="auth-submit">Sign in</button>
+            </form>
+
+            <div class="demo-hint">
+              Just exploring? Use the demo account <code>demo@novacart.dev</code> with password
+              <code>demo1234</code>.
+            </div>
+
+            <div class="auth-footer">
+              New to NovaCart? <a href="register.html" id="switch-link">Create an account</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

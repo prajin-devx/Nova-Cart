@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review the items in your NovaCart shopping cart.">
+    <title>Your cart — NovaCart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </head>
+  <body data-page="cart">
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <div class="container">
+        <div class="page-heading">
+          <div>
+            <h1>Your cart</h1>
+            <p id="cart-subtitle">A few favourites, ready when you are.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="index.html#shop">Continue shopping</a>
+        </div>
+
+        <div id="cart-loading" class="page-loading">
+          <div class="spinner" aria-hidden="true"></div>
+          Loading your cart&hellip;
+        </div>
+
+        <div id="cart-empty" class="hidden">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <h3>Your cart is empty</h3>
+            <p>Browse the collection and add something you love. Your cart will wait here for you.</p>
+            <a class="btn btn-primary" href="index.html#shop">Start shopping</a>
+          </div>
+        </div>
+
+        <div id="cart-content" class="hidden">
+          <div class="cart-layout">
+            <div class="cart-panel" id="cart-items"></div>
+            <div id="cart-summary"></div>
+          </div>
+        </div>
+
+        <div class="cart-benefits">
+          <span><strong>Free shipping</strong> on orders over ₹9,999</span>
+          <span><strong>30-day returns</strong> on every order</span>
+          <span><strong>Secure checkout</strong> and order tracking</span>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

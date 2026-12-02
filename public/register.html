@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create your NovaCart account.">
+    <title>Create account — NovaCart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/auth.js" defer></script>
+  </head>
+  <body data-page="register">
+    <div id="site-header"></div>
+
+    <main class="auth-page">
+      <div class="container">
+        <div class="auth-shell">
+          <aside class="auth-aside auth-aside-register">
+            <div class="auth-aside-copy">
+              <a class="brand brand-light" href="index.html">
+                <span class="brand-mark" aria-hidden="true">N</span>
+                <span class="brand-name">NovaCart</span>
+              </a>
+
+              <span class="eyebrow eyebrow-light">Join NovaCart</span>
+              <h2>Start something good.</h2>
+              <p>
+                One account for faster checkout, a tidy order history and a cart that follows
+                you from visit to visit.
+              </p>
+
+              <ul class="auth-benefits">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  Save your details for one-tap checkout
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  Keep every order in one place
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  Build a cart and come back any time
+                </li>
+              </ul>
+            </div>
+
+            <div class="auth-art" aria-hidden="true">
+              <div class="auth-art-card auth-art-a">
+                <img src="images/products/apple-airpods-max-silver-1.webp" alt="">
+              </div>
+              <div class="auth-art-card auth-art-b">
+                <img src="images/products/nike-air-jordan-1-red-and-black-1.webp" alt="">
+              </div>
+              <div class="auth-art-card auth-art-c">
+                <img src="images/products/annibale-colombo-bed-1.webp" alt="">
+              </div>
+              <span class="auth-art-sticker">New<br>season</span>
+            </div>
+          </aside>
+
+          <div class="auth-card">
+            <span class="auth-kicker">Join the edit</span>
+            <h1>Create an account</h1>
+            <p>A faster checkout, saved details and a home for your orders.</p>
+
+            <div class="form-error" id="auth-error" role="alert"></div>
+
+            <form id="register-form" class="auth-form">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" name="name" autocomplete="name" required minlength="2" autofocus>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password"
+                  required minlength="6">
+                <span class="field-hint">At least 6 characters.</span>
+              </div>
+              <div class="field">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password"
+                  autocomplete="new-password" required minlength="6">
+              </div>
+              <button class="btn btn-primary btn-block" type="submit" id="auth-submit">Create account</button>
+            </form>
+
+            <div class="auth-footer">
+              Already have an account? <a href="login.html" id="switch-link">Sign in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

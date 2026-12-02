@@ -1,0 +1,20 @@
+{
+  "name": "novacart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NovaCart - a basic e-commerce store built with Express, SQLite and vanilla HTML/CSS/JS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node db.js --reset",
+    "catalog": "node scripts/build-catalog.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

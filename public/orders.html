@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View your NovaCart order history.">
+    <title>Your orders — NovaCart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/orders.js" defer></script>
+  </head>
+  <body data-page="orders">
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <div class="container">
+        <div class="page-heading">
+          <div>
+            <h1>Your orders</h1>
+            <p>Track every order and revisit the details.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="index.html#shop">Continue shopping</a>
+        </div>
+
+        <div id="orders-stats" class="order-stats hidden" aria-label="Order statistics"></div>
+
+        <div id="orders-loading" class="page-loading">
+          <div class="spinner" aria-hidden="true"></div>
+          Loading your orders&hellip;
+        </div>
+
+        <div id="orders-gate" class="auth-gate hidden">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <h3>Sign in to see your orders</h3>
+            <p>Your order history lives in your account. Sign in or create an account to get started.</p>
+            <div class="orders-actions" style="justify-content: center">
+              <a class="btn btn-primary" href="login.html?redirect=orders.html">Sign in</a>
+              <a class="btn btn-ghost" href="register.html?redirect=orders.html">Create account</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="orders-empty" class="hidden">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <h3>No orders yet</h3>
+            <p>When you place an order it will show up here, with everything you need to track it.</p>
+            <a class="btn btn-primary" href="index.html#shop">Find something you love</a>
+          </div>
+        </div>
+
+        <div id="orders-error" class="hidden"></div>
+        <div id="orders-list" class="orders-list hidden"></div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

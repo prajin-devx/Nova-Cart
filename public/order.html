@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View your NovaCart order details.">
+    <title>Order — NovaCart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/order.js" defer></script>
+  </head>
+  <body data-page="order">
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <div class="container">
+        <div id="order-loading" class="page-loading">
+          <div class="spinner" aria-hidden="true"></div>
+          Loading order&hellip;
+        </div>
+
+        <div id="order-gate" class="auth-gate hidden">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <h3>Sign in to view this order</h3>
+            <p>Order details are private to your account. Sign in to continue.</p>
+            <a class="btn btn-primary" href="login.html?redirect=orders.html">Sign in</a>
+          </div>
+        </div>
+
+        <div id="order-error" class="hidden"></div>
+
+        <div id="order-content" class="hidden">
+          <nav class="page-breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+            <a href="orders.html">Orders</a>
+            <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+            <span id="order-crumb">Order</span>
+          </nav>
+
+          <section class="order-success hidden" id="order-success">
+            <div class="check-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            </div>
+            <h1>Thanks — your order is in!</h1>
+            <p>
+              Order #<span id="success-order-id"></span> has been placed. A confirmation is on its way
+              to <strong id="success-email"></strong> and we'll let you know as soon as it ships.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="orders.html">View my orders</a>
+              <a class="btn btn-ghost" href="index.html#shop">Keep shopping</a>
+            </div>
+          </section>
+
+          <div class="page-heading">
+            <div>
+              <h1 id="order-title">Order</h1>
+              <p id="order-date"></p>
+            </div>
+            <span class="status-badge" id="order-status"></span>
+          </div>
+
+          <div class="order-detail-grid">
+            <section class="order-info-card">
+              <h2>Items</h2>
+              <div id="order-items"></div>
+            </section>
+
+            <div class="order-side">
+              <aside class="summary-card" id="order-summary"></aside>
+              <section class="order-info-card">
+                <h2>Delivery address</h2>
+                <div class="address-block" id="order-address"></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="orders-actions">
+            <a class="btn btn-ghost" href="orders.html">Back to orders</a>
+            <a class="btn btn-primary" href="index.html#shop">Continue shopping</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>
