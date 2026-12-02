@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://novacart-production-7127e9ca.up.railway.app/api/$1"
+      "destination": "https://novacart-prajin.up.railway.app/api/$1"
     }
   ]
 }
