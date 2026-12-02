@@ -1,159 +1,135 @@
 # NovaCart
 
-A small but complete e-commerce storefront built for **Task 1**. The frontend is plain
-HTML, CSS and JavaScript; the backend is **Express (Node.js)** with a **SQLite** database.
+A full-stack e-commerce storefront built with **Express**, **SQLite**, and **vanilla HTML/CSS/JavaScript**. NovaCart delivers a complete shopping flow — from product discovery to checkout, order processing, and account management — with a lightweight Node.js backend and a responsive storefront UI.
 
-## Features
+**Live Demo:** [novacart-lyart.vercel.app](https://novacart-lyart.vercel.app)  
+**Backend API:** [novacart-prajin.up.railway.app](https://novacart-prajin.up.railway.app)  
+**Repository:** [prajin-devx/Nova-Cart](https://github.com/prajin-devx/Nova-Cart)
 
-- **Marketplace catalogue** — 47 real products across Electronics, Fashion, Home,
-  Beauty and Sports, with brand, list price, discount, gallery and review data
-- **Amazon-style discovery** — global search, department nav, deals rail, category /
-  rating / price / availability filters, active-filter chips and seven sort orders
-- **Product details page** — photo gallery, highlights, specs, live stock status,
-  quantity picker, Add to cart / Buy now and related products
-- **Shopping cart** with quantity updates, removals and free-shipping progress
-- **Order processing** — checkout validates stock, creates the order + line items in a
-  transaction, decrements stock and clears the cart
-- **Registration & login** with scrypt-hashed passwords and server-side sessions
-- **Orders** — order history and a confirmation / detail page per order
-- **Databases** for users, products, carts, orders and order items
-- Guest carts are merged into the account cart automatically at sign-in
-- Responsive layout, empty states, loading skeletons and toast notifications
+## Highlights
 
-## Tech stack
+- **Rich product catalog** — 47 seeded products across Electronics, Fashion, Home, Beauty, and Sports, with brands, pricing, discounts, galleries, ratings, and review data.
+- **Storefront discovery** — global search, department navigation, deals rail, category/rating/price/availability filters, active filter chips, and multiple sort options.
+- **Product detail experience** — image gallery, highlights, specs, live stock status, quantity picker, Add to Cart, Buy Now, and related products.
+- **Cart & checkout** — persistent cart with quantity updates/removals, free-shipping progress, stock validation at checkout, and transactional order creation.
+- **Authentication & accounts** — registration/login with scrypt-hashed passwords, server-side sessions, guest cart merge on sign-in, and order history/detail pages.
+- **Production-ready deployment** — static frontend on Vercel with `/api/*` rewrites to a Railway-hosted Express + SQLite backend.
 
-| Layer     | Choice                                                        |
-| --------- | ------------------------------------------------------------- |
-| Frontend  | HTML5, CSS3 (custom properties, grid/flex), vanilla JavaScript |
-| Backend   | Node.js + Express 4                                            |
-| Database  | SQLite via Node's built-in `node:sqlite` (no native build step) |
-| Sessions  | `express-session` (in-memory store, suitable for a demo)       |
-| Passwords | `node:crypto` scrypt + random salt                             |
+## Tech Stack
 
-## Requirements
+| Layer | Technology | Purpose |
+|---|---|---|
+| Frontend | HTML, CSS, Vanilla JavaScript | Responsive storefront UI, product browsing, cart, checkout |
+| Backend | Node.js, Express 4 | REST API, auth, cart/order processing, business logic |
+| Database | SQLite (Node built-in `node:sqlite`) | Users, products, carts, orders, and order items |
+| Auth | `express-session` + Node `crypto` (scrypt) | Session-based auth with secure password hashing |
+| Deployment | Vercel + Railway | Static frontend hosting + persistent backend service |
 
-- **Node.js 24+** (Node 22.13+ also ships `node:sqlite`; older versions need the
-  `--experimental-sqlite` flag)
-- npm
+## Architecture
 
-## Quick start
+```text
+Browser (Vercel static frontend)
+        │
+        │  /api/* rewrite (vercel.json)
+        ▼
+Express API (Railway)
+        │
+        ├── Auth & Sessions (express-session, scrypt)
+        ├── Product Catalog & Search/Filters
+        ├── Cart Management (guest + user carts)
+        ├── Checkout & Order Processing (transactional)
+        └── SQLite Database (users, products, carts, orders)
+```
+
+### Backend Process
+
+1. **Request handling** — Express serves the storefront/static assets and exposes REST endpoints under `/api/*`.
+2. **Session & auth** — `express-session` manages guest/user sessions; passwords are hashed with Node's `crypto.scrypt`.
+3. **Guest-to-user cart merge** — when a user signs in, guest cart items are merged into the account cart.
+4. **Catalog queries** — products are read from SQLite with filtering/sorting support for category, price, rating, availability, and search.
+5. **Checkout transaction** — checkout validates stock, creates order + line items in a database transaction, decrements inventory, and clears the cart.
+6. **Persistence** — SQLite stores users, products, cart items, orders, and order items in a local database file.
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js >= 22.5.0** (uses the built-in `node:sqlite` module)
+
+### Installation
 
 ```bash
-cd task1
+git clone https://github.com/prajin-devx/Nova-Cart.git
+cd Nova-Cart
 npm install
-npm start
 ```
 
-Open **http://localhost:3000**.
+### Environment Variables
 
-The database (`data/novacart.db`) and demo catalogue are created automatically on first
-run. To reset the store at any time:
+Create a `.env` file if needed (optional for local development):
+
+```env
+PORT=3000
+SESSION_SECRET=replace-with-a-long-random-secret
+```
+
+### Run Locally
 
 ```bash
-npm run seed   # stop the server first
+# Start the server
+npm start
+
+# Or run in watch mode during development
+npm run dev
 ```
 
-### Demo account
+The app runs at `http://localhost:3000` by default.
 
-```
-Email:    demo@novacart.dev
-Password: demo1234
-```
+### Useful Scripts
 
-The demo account starts with one delivered order. You can also register a brand-new
-account — passwords are hashed before they are stored.
+| Command | Description |
+|---|---|
+| `npm start` | Start the Express server |
+| `npm run dev` | Start server with Node watch mode |
+| `npm run seed` | Reset and seed the SQLite database |
+| `npm run catalog` | Rebuild catalog seed data |
 
-## Catalogue & photos
+## Project Structure
 
-The store ships with 47 products (Electronics 12, Fashion 11, Home 10, Beauty 8,
-Sports 6) and 112 local product photos stored as WebP files in
-`public/images/products/`. Prices are seeded with a real list price so every product
-shows a discount, and 21 products qualify as deals (12% off or more).
-
-Product names, descriptions and photography are adapted from the public
-[DummyJSON](https://dummyjson.com) demo catalogue and downloaded for this educational
-project. `npm run catalog` re-fetches the source data and rewrites both `seed-data.js`
-and the local images; it needs an internet connection. `seed-data.js` is generated, so
-edit `scripts/build-catalog.js` rather than the catalogue file itself.
-
-## Scripts
-
-| Command            | What it does                                          |
-| ------------------ | ----------------------------------------------------- |
-| `npm start`        | Start the server on port 3000 (override with `PORT`)  |
-| `npm run dev`      | Start with Node's watch mode                          |
-| `npm run seed`     | Delete and reseed the SQLite database                 |
-| `npm run catalog`  | Rebuild `seed-data.js` + download product photos      |
-
-Set `SESSION_SECRET` in the environment for anything beyond local demo use.
-
-## Project structure
-
-```
-task1/
-├── server.js              # Express app + JSON API
-├── db.js                  # SQLite connection, schema, migrations and seed data
-├── seed-data.js           # Generated 47-product catalogue
-├── lib/
-│   └── security.js        # scrypt password hashing / verification
-├── public/
-│   ├── index.html         # Marketplace home, deals, filters and listing
-│   ├── product.html       # Product gallery, buy box and related products
-│   ├── cart.html          # Shopping cart
-│   ├── checkout.html      # Shipping + payment
-│   ├── login.html         # Sign in
-│   ├── register.html      # Create account
-│   ├── orders.html        # Order history
-│   ├── order.html         # Order confirmation / details
-│   ├── css/style.css
-│   ├── js/                # Page scripts + shared storefront helpers
-│   └── images/products/   # 112 local WebP product photos
-├── scripts/
-│   └── build-catalog.js   # Fetches DummyJSON data + downloads photos
-└── data/                  # SQLite database (created at runtime, git-ignored)
+```text
+.
+├── public/               # Frontend (HTML, CSS, JS, images)
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│   ├── index.html
+│   ├── product.html
+│   ├── cart.html
+│   ├── checkout.html
+│   ├── login.html
+│   ├── register.html
+│   ├── orders.html
+│   └── order.html
+├── scripts/              # Catalog/data build scripts
+├── data/                 # SQLite database/data files
+├── db.js                 # Database schema, seed, and data access helpers
+├── seed-data.js          # Product seed catalog
+├── server.js             # Express app, API routes, auth, cart, checkout
+├── vercel.json           # Vercel rewrite/proxy config
+└── package.json
 ```
 
-## Database schema
+## Deployment
 
-- **users** — id, name, email (unique), password_hash, created_at
-- **products** — id, name, slug, brand, description, category, price_cents,
-  original_price_cents, image, gallery (JSON), highlights (JSON), stock, rating,
-  review_count, featured
-- **cart_items** — owner (`user` or `guest`) + owner_id, product_id, quantity (unique per owner/product)
-- **orders** — id, user_id, status, payment_method, shipping fields, subtotal/shipping/total cents, created_at
-- **order_items** — order_id, product_id, snapshot of name/image/price, quantity
+- **Frontend:** Deployed on [Vercel](https://vercel.com) as a static site from `public/`.
+- **Backend:** Deployed on [Railway](https://railway.app) running the Express server.
+- **API routing:** Vercel rewrites `/api/*` requests to the Railway backend via `vercel.json`.
 
-Columns added after the first release (`brand`, `original_price_cents`, `gallery`,
-`highlights`, `review_count`) are migrated automatically when an older database is
-opened, so `npm run seed` is only required to reset the demo data.
+## Author
 
-Prices are stored as integer paise (minor units) to avoid floating-point rounding issues. Order line
-items keep a snapshot of the product name and price, so historical orders stay accurate
-even if the catalogue changes.
+**Shanmuga Prajin R**  
+Internship Project — Task 1 (NovaCart)
 
-## API overview
+## License
 
-| Method & path             | Auth | Description                                    |
-| ------------------------- | ---- | ---------------------------------------------- |
-| `GET /api/products`       | —    | List products (`category`, `search`, `deals`, `minRating`, `minPrice`, `maxPrice`, `inStock`, `sort`, `limit`) |
-| `GET /api/products/:id`   | —    | Product detail                                 |
-| `GET /api/categories`     | —    | Categories with counts + total deal count      |
-| `GET /api/cart`           | —    | Current cart (guest or signed-in)              |
-| `POST /api/cart`          | —    | Add `{ productId, quantity }`                  |
-| `PATCH /api/cart/:id`     | —    | Set quantity (0 removes)                       |
-| `DELETE /api/cart/:id`    | —    | Remove an item                                 |
-| `POST /api/auth/register` | —    | `{ name, email, password }`                    |
-| `POST /api/auth/login`    | —    | `{ email, password }`                          |
-| `POST /api/auth/logout`   | —    | Destroy the session                            |
-| `GET /api/auth/me`        | —    | Current user or `null`                         |
-| `POST /api/orders`        | ✓    | Place order from current cart                  |
-| `GET /api/orders`         | ✓    | Order history for current user                 |
-| `GET /api/orders/:id`     | ✓    | Single order (must belong to the user)         |
-
-## Notes
-
-- Payments are **simulated** — no card data is collected and no payment provider is used.
-- Orders start in `processing`; the seeded demo order is `delivered` to show the status UI.
-- `express-session` uses its in-memory store. Sessions reset when the server restarts
-  (databases persist), and production deployments should use a persistent session store.
-- The demo is intentionally dependency-light: only Express and express-session are installed.
+This project is licensed under the [MIT License](./LICENSE).
